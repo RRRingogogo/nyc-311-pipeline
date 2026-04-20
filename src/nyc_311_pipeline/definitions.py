@@ -1,8 +1,10 @@
-from pathlib import Path
+from dagster import Definitions
+from dotenv import load_dotenv
 
-from dagster import definitions, load_from_defs_folder
+from nyc_311_pipeline.assets.bronze import bronze_311_raw
 
+load_dotenv()
 
-@definitions
-def defs():
-    return load_from_defs_folder(path_within_project=Path(__file__).parent)
+defs = Definitions(
+    assets=[bronze_311_raw],
+)
