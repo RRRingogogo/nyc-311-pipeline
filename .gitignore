@@ -201,3 +201,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Dagster transient dev state
+.tmp_dagster_home_*/
+dagster_home/
+
